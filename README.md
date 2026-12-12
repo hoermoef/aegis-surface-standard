@@ -2,7 +2,9 @@
 
 ![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg) 
 
-![Grok](https://raw.githubusercontent.com/hoermoef/aegis-surface-standard/main/assets/grok-icon.jpg)
+<img src="https://raw.githubusercontent.com/hoermoef/aegis-surface-standard/main/assets/grok-icon.jpg" width="64" alt="Grok">
+  
+[![Built with Grok](https://img.shields.io/badge/Built%20with-Grok-black?logo=data:image/svg+xml;base64,...)](https://github.com/hoermoef/aegis-surface-standard)
 
 A proposed open standard for one **default-deny consent interface** that works on a game HUD, a car windscreen / helmet visor, a desktop app and a Linux console, and can be skinned and extended (skins, widgets, plugins) without ever bypassing the owner's consent.
 
