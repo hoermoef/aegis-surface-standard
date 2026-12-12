@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aegis Surface Standard — OpenUI/UX Spec v1</title>
+<meta name="description" content="A proposed open standard for one default-deny consent interface across game HUDs, windscreens, desktops and Linux consoles.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>Aegis Surface Standard — OpenUI/UX Spec v1</h1>
+<p>A proposed open standard for one default-deny consent interface that looks right on a game HUD, a windscreen, a desktop and a Linux console, and can be skinned and extended without ever bypassing the owner's consent.</p>
+<nav class="toc" aria-label="Contents">
+<a href="#overview">The standard at a glance</a><a href="#principles">Core UX principles</a><a href="#tiers">Adaptive density tiers</a><a href="#grammar">Visual grammar</a><a href="#concepts">Four surface concepts</a><a href="#prototype">Try it</a><a href="#architecture">Mod, skin and plugin architecture</a><a href="#roadmap">Path to a standard</a>
+</nav>
+</header>
+
+<section id="overview"><h2>The standard at a glance</h2>
+<div class="props">
+<div class="k">Name</div><div>Aegis Surface Standard — OpenUI/UX Spec v1 (short form: Aegis/1)</div>
+<div class="k">What it governs</div><div>How a consent gatekeeper looks and behaves on any surface, plus how skins, widgets and plugins attach to it</div>
+<div class="k">Product it serves</div><div>A non-profit, not-for-sale public profile: calls, SMS, email, ID and credit checks all go through it</div>
+<div class="k">Default</div><div>Deny everything. Nothing is shared or connected without an explicit owner Allow</div>
+<div class="k">Two non-negotiables</div><div>No answer = Deny. No skin, widget or plugin can render, fake or press an Allow</div>
+</div></section>
+
+<section id="principles"><h2>Core UX principles</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div><b>Default-Deny</b><span>Calls, SMS, email, ID, credit score: closed until the owner opens a specific item for a specific organisation.</span></div></div>
+<div class="row"><div class="n">2</div><div><b>Calm Queue</b><span>Requests never ring, pop up or count down. They wait in Requests until the owner chooses to look.</span></div></div>
+<div class="row"><div class="n">3</div><div><b>Granular Consent</b><span>Each request is split into items (voice call, employment, ID match, credit score). Each item is allowed or denied on its own, with a scope and an end date.</span></div></div>
+<div class="row"><div class="n">4</div><div><b>No Answer = Deny</b><span>Unanswered items behave exactly like Denied, and close as Denied when the request expires (30 days by default).</span></div></div>
+<div class="row"><div class="n">5</div><div><b>Single-Warning Public Override</b><span>Owners may go public and unfiltered. They see one blunt warning, once. After that, it is their call.</span></div></div>
+<div class="row"><div class="n">6</div><div><b>Verified Organisations</b><span>Companies keep verified employment and partner details. Requests from unverified senders are auto-blocked, never queued.</span></div></div>
+<div class="row"><div class="n">7</div><div><b>Consent Is Core-Owned</b><span>Skins change how things look; only the core renders and records a decision.</span></div></div>
+</div></section>
+
+<section id="tiers"><h2>Adaptive density tiers</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Tier</th><th>Surfaces</th><th>Shows at most</th><th>Input</th><th>Consent actions</th></tr></thead>
+<tbody>
+<tr><td>1 · Glance</td><td>Windscreen AR, helmet visor, watch</td><td>One status line, 3 tokens</td><td>None while moving; voice “later”</td><td class="t-danger">Locked until parked</td></tr>
+<tr><td>2 · Overlay</td><td>Game HUD, stream overlay, VR</td><td>Edge badge + one dockable panel</td><td>Hotkey, controller</td><td>Only when the game is paused or overlay opened</td></tr>
+<tr><td>3 · Interactive</td><td>PC menu, phone, app skin</td><td>Full inbox, per-item detail</td><td>Pointer, touch, keyboard</td><td class="t-success">Full per-item Allow / Deny</td></tr>
+<tr><td>4 · Power</td><td>Linux console, tiling WM</td><td>Consent graph, config, audit log</td><td>Keyboard, CLI</td><td>Full, plus owner-written rules</td></tr>
+</tbody></table></div>
+<p>Every surface declares its tier. The same request data renders at each tier; higher tiers add detail, never different rules.</p></section>
+
+<section id="grammar"><h2>Visual grammar</h2>
+<div class="tokens" id="tokens"></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Rule</th><th>Spec</th></tr></thead>
+<tbody>
+<tr><td>Never colour alone</td><td>Every state carries shape + word + colour, so it survives colour-blindness, monochrome HUDs and bright sun</td></tr>
+<tr><td>Contrast</td><td>7:1 for text on Tier 1–2 (AAA); 4.5:1 on Tier 3–4. Skins that fail the check are refused at load</td></tr>
+<tr><td>Glance legibility</td><td>Tier 1 glyphs at least 24 px at 1080p equivalent; one line; uppercase tracking +4%</td></tr>
+<tr><td>Busy backgrounds</td><td>2 px dark scrim or glass blur behind every HUD element; luminance-adaptive brightness on AR</td></tr>
+<tr><td>Calm motion</td><td>No flashing, pulsing or shaking for requests; a single 200 ms fade when a count changes</td></tr>
+<tr><td>Reserved meaning</td><td>Skins may re-tint tokens but keep their order and shapes; Denied can never look like Allowed</td></tr>
+</tbody></table></div></section>
+
+<section id="concepts"><h2>Four surface concepts</h2>
+<p>One design language across all four: midnight glass, cyan hairlines, the hexagon shield, and the four state shapes.</p>
+<div class="grid2">
+<div class="card concept"><h3>1 · Game interface / HUD</h3>
+<img src="assets/game.jpg" alt="First-person game view with a small Aegis 3 queued badge in the top-left corner and a widget dock on the right edge" loading="lazy">
+<ul><li>Tier 2: shield badge top-left, widget dock on the right edge, centre kept clear</li><li>Pending shows as a count and a diamond, never a sound or popup</li><li>Queue overlay opens on a hotkey and pauses the game</li><li>Slots: edge.left, edge.right, corner.tl, minimap.tr</li></ul></div>
+<div class="card concept"><h3>2 · Windscreen / helmet HUD</h3>
+<img src="assets/windscreen.jpg" alt="Driver view at dusk with a translucent windscreen projection reading Default-Deny Active, 2 requests queued, review when parked, and 4 spam blocked" loading="lazy">
+<ul><li>Tier 1: one line, below the sightline, over a dark glass strip</li><li>Copy is status only: Default-Deny Active · 2 Requests Queued · Review When Parked</li><li>All consent controls are locked while the vehicle moves</li><li>Slots: strip.left, strip.centre (speed, nav), strip.right</li></ul></div>
+<div class="card concept"><h3>3 · PC screen menu</h3>
+<img src="assets/pc.jpg" alt="Desktop app showing a Requests inbox with Northstar Logistics, Meridian Bank pending with no answer equals deny, auto-blocked spam, and a customise drawer" loading="lazy">
+<ul><li>Tier 3: one card per organisation, one row per item, Allow and Deny beside each</li><li>Pending reads “No answer = Deny” — no deadline pressure</li><li>Customise drawer: themes and draggable widgets, never consent controls</li><li>Slots: sidebar, inbox.header, drawer.widgets, footer.status</li></ul></div>
+<div class="card concept"><h3>4 · Linux visualisation</h3>
+<img src="assets/linux.jpg" alt="Tiling Linux desktop with a live consent graph, a config.toml theme file and a plugin list marked read-only or intent-only" loading="lazy">
+<ul><li>Tier 4: consent graph with the owner at the centre, edges in state shapes and colours</li><li>Theme and plugins in plain-text config; each plugin shows its permission class</li><li>Status-bar widget: aegis: deny-all · 2 pending</li><li>Slots: bar.start, bar.end, tile.any, notification daemon (counts only)</li></ul></div>
+</div></section>
+
+<section id="prototype"><h2>Try it: one inbox, four surfaces</h2>
+<div class="seg" id="surfaces" role="group" aria-label="Surface">
+<button data-s="windscreen" aria-pressed="false">Windscreen AR</button><button data-s="game" aria-pressed="false">Game HUD</button><button data-s="pc" aria-pressed="true">PC menu</button><button data-s="linux" aria-pressed="false">Linux tiling</button>
+</div>
+<p>Same data, same rules, four skins. Answer some items, leave others alone, and switch surfaces: unanswered items stay Denied everywhere.</p>
+<div class="controls" id="surfaceToggles"></div>
+<div id="preview"></div>
+<p id="summary" class="dim" aria-live="polite"></p>
+<div class="controls">
+<label class="switch"><input type="checkbox" id="pubToggle"> Go public / unfiltered</label>
+<button class="btn" id="reset" type="button">↻ Reset demo</button>
+</div>
+<div id="warning" hidden>
+<div class="callout" role="alert"><b>One warning, and only one.</b> Going public turns off every filter. Anyone can call, text, email or query whatever you publish, and what they collect while you are public cannot be pulled back. You will not be warned again.</div>
+<div class="controls"><button class="btn primary" id="confirmPub" type="button">I understand — go unfiltered</button><button class="btn" id="cancelPub" type="button">Keep Default-Deny</button></div>
+</div></section>
+
+<section id="architecture"><h2>Mod, skin and plugin architecture</h2>
+<div class="arch">
+<div class="node"><b>Profile vault</b><small>Owner data, encrypted</small></div>
+<div class="node"><b>Consent engine</b><small>Decisions, expiry, audit</small></div>
+<div class="node"><b>Surface runtime</b><small>Tier, slots, core consent UI</small></div>
+</div>
+<div class="arch">
+<div class="node"><b>Skins</b><small>Theme tokens only → styles</small></div>
+<div class="node"><b>Widgets</b><small>Sandboxed, read-only → reads counts</small></div>
+<div class="node dash"><b>Plugins</b><small>Intent-only → asks (dashed)</small></div>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Capability</th><th>Read-only widget</th><th>Intent-only plugin</th><th>Core</th></tr></thead>
+<tbody>
+<tr><td>Shield state, pending count</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Request details (org, items)</td><td>No</td><td>Only via core view it opens</td><td>Yes</td></tr>
+<tr><td>Open Requests, filter, sort</td><td>No</td><td>Yes, as an intent</td><td>Yes</td></tr>
+<tr><td>Render Allow / Deny controls</td><td class="t-danger">Never</td><td class="t-danger">Never</td><td>Yes</td></tr>
+<tr><td>Record a decision</td><td class="t-danger">Never</td><td class="t-danger">Never</td><td>Owner action only</td></tr>
+<tr><td>Go public override</td><td class="t-danger">Never</td><td class="t-danger">Never</td><td>Owner + one warning</td></tr>
+<tr><td>Network access</td><td>No</td><td>Declared hosts, no profile data</td><td>Yes</td></tr>
+</tbody></table></div>
+<div class="grid2">
+<div><h3>Widget manifest</h3><pre><code>{
+  "aegis": "surface/1",
+  "id": "org.example.queue-ring",
+  "kind": "widget",
+  "name": "Queue Ring",
+  "tiers": [2, 3, 4],
+  "slots": ["edge.right", "bar.end", "drawer.widgets"],
+  "permissions": {
+    "read": ["shield.state", "queue.count"],
+    "intents": ["open.requests"]
+  },
+  "network": [],
+  "tokens": { "uses": ["state.pending", "surface.glass", "accent"] }
+}</code></pre></div>
+<div><h3>Skin theme tokens</h3><pre><code>[skin]
+name = "midnight-glass"
+standard = "aegis/1"
+
+[surface]
+glass = "#0B1426CC"
+hairline = "#3FE0FF"
+blur_px = 12
+radius = 14
+
+[state]  # shapes are fixed by the standard
+allowed = "#2BD9A8"
+pending = "#F5B23D"
+denied = "#E5484D"
+unfiltered = "#E04FD0"
+
+[density]
+tier1_min_glyph_px = 24
+motion = "calm"  # calm | off</code></pre></div>
+</div>
+<p>At load, the runtime checks every skin for contrast and state order, and every widget against its manifest. Anything that fails is refused and the default skin is used.</p></section>
+
+<section id="roadmap"><h2>Path to a proposable standard</h2>
+<ol class="steps">
+<li><div><b>Publish the spec draft</b><br><span class="dim">Principles, tiers, tokens, slot names and manifest schema as an open document under a permissive licence</span></div></li>
+<li><div><b>Reference runtime</b><br><span class="dim">One open-source surface runtime with the four reference skins shown here</span></div></li>
+<li><div><b>Conformance suite</b><br><span class="dim">Automated contrast, state-order and sandbox tests any skin or widget must pass</span></div></li>
+<li><div><b>Pilot surfaces</b><br><span class="dim">A desktop app and a Linux bar widget first; game overlay next; vehicle HUD with a car or helmet partner last</span></div></li>
+<li><div><b>Governance</b><br><span class="dim">Steering group under the non-profit, with public change requests and versioned releases</span></div></li>
+</ol></section>
+
+<footer>Aegis Surface Standard — OpenUI/UX Spec v1 · static export of the interactive spec page. Demo data (Northstar Logistics, Meridian Bank) is fictional.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
